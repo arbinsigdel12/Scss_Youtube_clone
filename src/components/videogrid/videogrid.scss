@@ -1,0 +1,13 @@
+@import "./videocard.scss";
+
+.video-grid {
+  @include grid(repeat(auto-fit, minmax(250px, 1fr)), 16px);
+
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+  @include respond("md") {
+    padding: 12px;
+    gap: 12px;
+  }
+}
