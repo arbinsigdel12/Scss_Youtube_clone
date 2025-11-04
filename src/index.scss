@@ -1,0 +1,46 @@
+@import "./styles/helpers/helper";
+@import "./styles/layouts/layout";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: $bg-color;
+  color: $text-color;
+  font-family: "Roboto", Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+.app__main {
+  @include flex(flex-start, flex-start, row, 5px);
+  width: 100%;
+}
+
+.main-content {
+  @include flex(flex-start, flex-start, column, 16px);
+  flex-shrink: 0;
+  max-width: calc(100% - $sidebar-width - 10px);
+
+  &.collapsed {
+    @include flex(flex-start, flex-start, column, 16px);
+    flex-shrink: 0;
+    max-width: calc(100% - $sidebar-collapsed-width - 10px);
+  }
+}
